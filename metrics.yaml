@@ -1,0 +1,45 @@
+# Dart Code Metrics configuration
+# This file configures additional code quality metrics beyond the standard Dart analyzer
+
+# Exclude files from analysis
+exclude:
+  - '**/*.g.dart'
+  - '**/*.freezed.dart'
+  - '**/*.mocks.dart'
+  - 'build/**'
+  - '.dart_tool/**'
+  - 'test/**'
+
+# Configure metrics thresholds
+metrics:
+  # Maximum nesting level
+  maximum-nesting-level: 5
+
+  # Maximum number of parameters in a function
+  number-of-parameters: 4
+
+  # Maximum number of methods in a class
+  number-of-methods: 10
+
+  # Maximum cyclomatic complexity
+  cyclomatic-complexity: 20
+
+  # Maximum lines of code in a file
+  lines-of-code: 200
+
+  # Maximum lines of executable code in a function
+  lines-of-executable-code: 50
+
+# Configure anti-patterns detection
+anti-patterns:
+  # Detect long parameter lists
+  long-parameter-list: true
+
+  # Detect long methods
+  long-method: true
+
+  # Detect large classes
+  large-class: true
+
+  # Detect duplicate code
+  duplicate-code: true

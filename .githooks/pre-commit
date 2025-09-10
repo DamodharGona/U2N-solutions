@@ -1,0 +1,58 @@
+#!/bin/sh
+
+# Pre-commit hook for Flutter/Dart project
+# This script runs code quality checks before each commit
+
+echo "🔍 Running pre-commit checks..."
+
+# Check if flutter is available
+if ! command -v flutter &> /dev/null; then
+    echo "❌ Flutter is not installed or not in PATH"
+    exit 1
+fi
+
+# Check if dart is available
+if ! command -v dart &> /dev/null; then
+    echo "❌ Dart is not installed or not in PATH"
+    exit 1
+fi
+
+# Get list of staged Dart files
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.dart$')
+
+if [ -z "$STAGED_FILES" ]; then
+    echo "✅ No Dart files staged for commit"
+    exit 0
+fi
+
+echo "📁 Staged Dart files:"
+echo "$STAGED_FILES"
+
+# Run flutter analyze
+echo "🔍 Running Flutter analyze..."
+if ! flutter analyze; then
+    echo "❌ Flutter analyze failed. Please fix the issues before committing."
+    exit 1
+fi
+
+# Run dart format --set-exit-if-changed
+echo "🎨 Checking code formatting..."
+if ! dart format --set-exit-if-changed $STAGED_FILES; then
+    echo "❌ Code formatting issues found. Please run 'dart format .' to fix them."
+    exit 1
+fi
+
+# Run dart fix --apply
+echo "🔧 Running dart fix..."
+dart fix --apply
+
+# Check if there are any uncommitted changes after dart fix
+if ! git diff --quiet; then
+    echo "⚠️  Dart fix made changes. Please review and commit them."
+    git diff --name-only
+    echo "Run 'git add .' to stage the changes and commit again."
+    exit 1
+fi
+
+echo "✅ All pre-commit checks passed!"
+exit 0

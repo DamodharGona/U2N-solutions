@@ -1,0 +1,40 @@
+{
+  "name": "flutter-template",
+  "version": "1.0.0",
+  "description": "Flutter project with code quality tools",
+  "scripts": {
+    "format": "dart format .",
+    "format:check": "dart format --set-exit-if-changed .",
+    "analyze": "flutter analyze",
+    "fix": "dart fix --apply",
+    "test": "flutter test",
+    "test:coverage": "flutter test --coverage",
+    "clean": "flutter clean",
+    "get": "flutter pub get",
+    "upgrade": "flutter pub upgrade",
+    "build:apk": "flutter build apk",
+    "build:ios": "flutter build ios",
+    "build:web": "flutter build web",
+    "build:macos": "flutter build macos",
+    "build:windows": "flutter build windows",
+    "build:linux": "flutter build linux",
+    "setup:hooks": "./setup-git-hooks.sh",
+    "pre-commit": "flutter analyze && dart format --set-exit-if-changed .",
+    "quality": "flutter analyze && dart format --set-exit-if-changed . && flutter test"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "flutter",
+    "dart",
+    "mobile",
+    "app",
+    "template"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

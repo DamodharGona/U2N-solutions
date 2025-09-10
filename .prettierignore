@@ -1,0 +1,34 @@
+# Build outputs
+build/
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+
+# Generated files
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+
+# Platform specific
+android/
+ios/
+linux/
+macos/
+web/
+windows/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependencies
+pubspec.lock
