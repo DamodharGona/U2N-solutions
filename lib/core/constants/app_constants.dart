@@ -7,7 +7,4 @@ class AppConstants {
     'API_TIMEOUT',
     defaultValue: 30000,
   );
-
-  // API Endpoints
-  static const String todosEndpoint = '/todos';
 }
